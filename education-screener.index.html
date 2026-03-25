@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Education Market Screener - Prairie Capital</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .score-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+    .score-bar-fill {
+      height: 0.375rem;
+      border-radius: 9999px;
+      width: 4rem;
+      background-color: #374151;
+      overflow: hidden;
+    }
+    .score-bar-inner {
+      height: 100%;
+      border-radius: 9999px;
+      transition: all 0.3s;
+    }
+    .chart-bar {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      border-radius: 0 0.375rem 0.375rem 0;
+      transition: all 0.3s;
+      min-width: 4px;
+    }
+    .segment-row {
+      cursor: pointer;
+      transition: all 0.2s;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+      gap: 0.5rem;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(75, 85, 99, 0.5);
+      background-color: #111827;
+    }
+    .segment-row:hover {
+      border-color: #374151;
+      background-color: #1f2937;
+    }
+    .segment-row.expanded {
+      background-color: #1f2937;
+      border-color: #374151;
+    }
+    .simple-bar-chart {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .simple-bar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .simple-bar-label {
+      min-width: 120px;
+      font-size: 0.75rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .simple-bar-bar {
+      flex: 1;
+      height: 20px;
+      background-color: #374151;
+      border-radius: 0.375rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .simple-bar-fill {
+      height: 100%;
+      transition: width 0.3s;
+    }
+    .star-btn {
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.15s;
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      line-height: 1;
+    }
+    .star-btn:hover {
+      transform: scale(1.2);
+    }
+    .star-btn.starred {
+      filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.4));
+    }
+    .pipeline-card {
+      background-color: #111827;
+      border: 1px solid rgba(75, 85, 99, 0.5);
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      transition: all 0.2s;
+    }
+    .pipeline-card:hover {
+      border-color: #4b5563;
+    }
+    .pipeline-notes {
+      width: 100%;
+      background-color: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 0.5rem;
+      color: #d1d5db;
+      font-size: 0.8rem;
+      padding: 0.5rem;
+      resize: vertical;
+      min-height: 3rem;
+      font-family: inherit;
+    }
+    .pipeline-notes:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .status-select {
+      background-color: #1f2937;
+      border: 1px solid #374151;
+      border-radius: 0.375rem;
+      color: white;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      cursor: pointer;
+    }
+    .status-select:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+    .priority-btn {
+      cursor: pointer;
+      padding: 2px 8px;
+      border-radius: 0.375rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .priority-btn.active {
+      border-color: currentColor;
+    }
+    .pipeline-count-badge {
+      background-color: #eab308;
+      color: #111827;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      min-width: 1.1rem;
+      height: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.35rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100">
+
+<div class="min-h-screen">
+  <!-- Header -->
+  <div class="bg-gradient-to-r from-indigo-950 via-gray-900 to-gray-950 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 py-6">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+            Education Market Screener — Prairie Capital
+          </h1>
+          <p class="text-gray-400 text-sm mt-1">16 sub-segments scored for attractiveness | Platform targets: $5-50M ARR (software) / $15-100M rev (services) | Non-PE-backed for platforms</p>
+        </div>
+        <div class="flex gap-1 bg-gray-800 rounded-lg p-1">
+          <button class="view-btn px-3 py-1.5 rounded-md text-sm font-medium transition-all" data-view="segments">
+            Market Screener
+          </button>
+          <button class="view-btn px-3 py-1.5 rounded-md text-sm font-medium transition-all" data-view="comparison">
+            Comparison
+          </button>
+          <button class="view-btn px-3 py-1.5 rounded-md text-sm font-medium transition-all" data-view="companies">
+            Company Finder
+          </button>
+          <button class="view-btn px-3 py-1.5 rounded-md text-sm font-medium transition-all" data-view="pipeline">
+            Pipeline <span id="pipelineBadge" class="pipeline-count-badge" style="display:none;">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Scoring Legend -->
+    <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-4 mb-6">
+      <div class="flex flex-wrap items-center gap-6 text-xs text-gray-400">
+        <span class="font-semibold text-gray-300 uppercase tracking-wide">Attractiveness Scoring (1-5):</span>
+        <span><span class="font-medium text-indigo-300">Growth (30%)</span> — Projected CAGR</span>
+        <span><span class="font-medium text-amber-300">Fragmentation (25%)</span> — Unconsolidated market</span>
+        <span><span class="font-medium text-emerald-300">No Dominant Player (20%)</span> — Absence of well-funded leaders</span>
+        <span><span class="font-medium text-sky-300">TAM (10%)</span> — Market size</span>
+        <span><span class="font-medium text-purple-300">Margins (10%)</span> — Gross/EBITDA profile</span>
+        <span><span class="font-medium text-pink-300">Durability (5%)</span> — Switching costs & retention</span>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <div class="relative flex-1 min-w-64">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">&#128269;</span>
+        <input id="searchInput" type="text" placeholder="Search sub-segments, theses, descriptions..." class="w-full bg-gray-900 border border-gray-700 rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500">
+      </div>
+      <select id="parentFilter" class="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+        <option value="All">All Verticals</option>
+        <option value="K-12">K-12</option>
+        <option value="Early Childhood">Early Childhood</option>
+        <option value="Higher Ed">Higher Ed</option>
+        <option value="Workforce">Workforce</option>
+      </select>
+      <div class="flex items-center gap-2 text-xs text-gray-400">
+        <span>Min Growth:</span>
+        <select id="minGrowth" class="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-white text-xs">
+          <option value="0">Any</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5</option>
+        </select>
+        <span>Min Frag:</span>
+        <select id="minFrag" class="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-white text-xs">
+          <option value="0">Any</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5</option>
+        </select>
+        <span>Min No-Leader:</span>
+        <select id="minCompetitor" class="bg-gray-900 border border-gray-700 rounded px-2 py-1 text-white text-xs">
+          <option value="0">Any</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Views Container -->
+    <div id="viewContainer"></div>
+
+    <!-- Footer -->
+    <div class="text-xs text-gray-600 text-center py-6 mt-4">
+      Data sourced from: Tracxn, HolonIQ, Technavio, Mordor Intelligence, IMARC, Business Research Insights, K-12 Dive, company filings, Crunchbase, and PitchBook estimates.
+      Revenue and growth figures are estimates based on public data. Prairie Fit classification uses: Software $5-50M ARR / Services $15-100M rev for platform range; non-PE-backed for platform candidates; smaller companies included if growing 25%+ YoY.
+      Composite scoring: Growth 30%, Fragmentation 25%, No-Dominant-Leader 20%, TAM 10%, Margins 10%, Durability 5%.
+    </div>
+  </div>
+</div>
+
+<script>
+// =============================================================================
+// SUBSEGMENT DATABASE - ALL 16 SEGMENTS WITH 80 COMPANIES
+// =============================================================================
+
+const subsegments = [
+  // K-12
+  { id: 1, name: "Special Education / IEP Software", parent: "K-12", tam: 4100, tamUnit: "M", cagr: 11.4, competitors: "85+ vendors, no dominant platform", topPlayers: "Frontline (Roper), PowerSchool, SEAS, Goalbook, Branching Minds", fundedLeader: false, growthScore: 4, fragScore: 5, competitorScore: 5, tamScore: 3, marginScore: 4, durabilityScore: 5, thesis: "Highly fragmented with 85+ vendors. Regulatory mandate (IDEA) creates non-discretionary spend. Districts average 3-4 separate SPED tools. Massive consolidation opportunity \u2014 build a unified IEP + compliance + therapy scheduling platform. Deep switching costs once IEP data is embedded.", risks: "Slow district procurement cycles; political sensitivity around SPED budgets; PowerSchool could expand into this niche.", peAngle: "Platform play: acquire a core IEP management tool, bolt on therapy scheduling, compliance reporting, and parent communication modules.", companies: [
+    { name: "Branching Minds", rev: 12, growth: 45, funding: 25, pe: false, type: "sw", desc: "MTSS/RTI platform for K-12; AI-powered intervention matching for struggling learners" },
+    { name: "Goalbook", rev: 8, growth: 35, funding: 15, pe: false, type: "sw", desc: "IEP goal-writing and differentiation toolkit used by 900+ districts" },
+    { name: "SEAS Education", rev: 20, growth: 20, funding: 0, pe: false, type: "sw", desc: "Special education case management, Medicaid billing, and compliance" },
+    { name: "Presence (PresenceLearning)", rev: 35, growth: 25, funding: 47, pe: false, type: "svc", desc: "Teletherapy platform for school-based speech, OT, and behavioral services" },
+    { name: "CentralReach", rev: 50, growth: 30, funding: 125, pe: true, type: "sw", desc: "Practice management for ABA therapy and special education providers (Insight Partners)" },
+    { name: "SpedTrack", rev: 5, growth: 40, funding: 0, pe: false, type: "sw", desc: "IEP compliance and documentation platform for small-to-mid districts" },
+    { name: "Parallel Learning", rev: 7, growth: 55, funding: 17, pe: false, type: "svc", desc: "Marketplace connecting families and schools to special education professionals" },
+    { name: "Amplio Learning", rev: 3, growth: 60, funding: 4, pe: false, type: "sw", desc: "AI-powered reading intervention for struggling readers and SPED students" },
+    { name: "Paul H. Brookes Publishing", rev: 10, growth: 5, funding: 0, pe: false, type: "sw", desc: "Professional resources and assessments for early childhood and special education \u2014 ASQ screening tools" },
+    { name: "Western Psychological Services", rev: 32, growth: 5, funding: 0, pe: false, type: "sw", desc: "Leading publisher of psychological and educational assessments \u2014 autism diagnostic tools (ADOS-2, CARS-2)" },
+    { name: "Ripple Effects", rev: 7, growth: 10, funding: 0, pe: false, type: "sw", desc: "Customized SEL skill training and behavioral supports for youth \u2014 ed-tech for schools and juvenile justice settings" },
+    { name: "TeachTown", rev: 15, growth: 25, funding: 6, pe: false, type: "sw", desc: "Special education curriculum software for PreK-12+ \u2014 autism and whole child approach; announced merger into Everway (Five Arrows)" }
+  ,
+    { name: "Devereux Center for Resilient Children", rev: 6, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit promoting resilience in young children — DECA assessments and social-emotional resources for early childhood and K-12" },
+    { name: "McKibben & Monte", rev: 8, growth: 0, funding: 0, pe: false, type: "svc", desc: "Pediatric speech and occupational therapy services for children aged 3-5 in early childhood settings" },
+    { name: "McCrory Center", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Community-based psychological and developmental services for children and young adults — evaluations and therapeutic interventions" },
+    { name: "Understood for All", rev: 15, growth: 0, funding: 0, pe: false, type: "sw", desc: "Nonprofit empowering 70M+ people with learning and thinking differences — resources, tools, and community for families and educators" }
+  ]},
+  { id: 2, name: "School Safety & Security Tech", parent: "K-12", tam: 4500, tamUnit: "M", cagr: 17.6, competitors: "Highly fragmented \u2014 visitor mgmt, panic buttons, threat detection all separate", topPlayers: "Raptor Technologies, Rave Mobile Safety, Centegix, Verkada, Navigate360", fundedLeader: false, growthScore: 5, fragScore: 5, competitorScore: 4, tamScore: 3, marginScore: 4, durabilityScore: 4, thesis: "17.6% CAGR driven by tragic events and legislative mandates (Alyssa's Law). Market extremely fragmented across visitor management, panic buttons, anonymous tip lines, camera systems, and emergency communications. Districts buy 4-5 separate point solutions. No single integrated platform exists at scale.", risks: "Sensitivity of the category; hardware components lower margins; government funding cycles (ESSER expired).", peAngle: "Roll-up: start with visitor management or anonymous tip line, add emergency notification, threat assessment, and physical security integrations.", companies: [
+    { name: "Raptor Technologies", rev: 60, growth: 30, funding: 0, pe: true, type: "sw", desc: "Visitor management, volunteer screening, emergency mgmt \u2014 60K+ schools (Vista Equity)" },
+    { name: "Centegix", rev: 25, growth: 50, funding: 40, pe: false, type: "sw", desc: "Wearable panic button badges (CrisisAlert) \u2014 fastest-growing school safety platform" },
+    { name: "Navigate360", rev: 40, growth: 25, funding: 0, pe: false, type: "sw", desc: "Suite approach: threat assessment, anonymous tip (P3), PBIS, emergency ops" },
+    { name: "Securly", rev: 45, growth: 35, funding: 25, pe: false, type: "sw", desc: "Student safety platform \u2014 web filtering, device monitoring, wellness checks for 20K+ schools" },
+    { name: "Bark Technologies", rev: 15, growth: 40, funding: 10, pe: false, type: "sw", desc: "AI-powered content monitoring for student devices \u2014 alerts on self-harm, bullying, violence" },
+    { name: "Gryphon Networks (SchoolPass)", rev: 8, growth: 45, funding: 5, pe: false, type: "sw", desc: "Visitor management and carline/dismissal automation for K-12 schools" },
+    { name: "Social Sentinel", rev: 4, growth: 50, funding: 6, pe: false, type: "sw", desc: "Social media threat monitoring for schools \u2014 NLP-based risk detection" },
+    { name: "Pikmykid", rev: 3, growth: 55, funding: 3, pe: false, type: "sw", desc: "School dismissal management and carline automation platform \u2014 2,500+ schools" },
+    { name: "Gaggle.Net", rev: 15, growth: 15, funding: 0, pe: false, type: "sw", desc: "Student safety and mental well-being platform \u2014 monitors student communications for self-harm, bullying, violence across K-12 districts" },
+    { name: "Savvy Cyber Kids", rev: 1, growth: 10, funding: 0, pe: false, type: "svc", desc: "Nonprofit digital citizenship and online safety education resources for K-12 \u2014 digital parenting guides and curriculum" },
+    { name: "Starfall Education", rev: 3, growth: 5, funding: 0, pe: false, type: "sw", desc: "Free and low-cost early literacy and math learning platform \u2014 PreK-3 interactive content used by millions of children" }
+  ,
+    { name: "School Health Corporation", rev: 33, growth: 0, funding: 0, pe: false, type: "svc", desc: "Provider of school health supplies — emergency supplies, screening equipment, first aid, and health office solutions for K-12" }
+  ]},
+  { id: 3, name: "K-12 Curriculum & Content Platforms", parent: "K-12", tam: 18000, tamUnit: "M", cagr: 8, competitors: "Large incumbents dominate (HMH, Savvas, McGraw Hill)", topPlayers: "HMH, Savvas, McGraw Hill, Amplify, Newsela, IXL", fundedLeader: true, growthScore: 3, fragScore: 2, competitorScore: 1, tamScore: 5, marginScore: 3, durabilityScore: 4, thesis: "Massive TAM but dominated by 3-4 large publishers. Supplemental content is more fragmented \u2014 Newsela, Nearpod, CommonLit, BrainPOP \u2014 but core adoptions locked up by incumbents.", risks: "Adoption cycles tied to state textbook reviews (6-8 year cycles); AI could disrupt content creation; large incumbents have deep pockets.", peAngle: "Less attractive for LMM PE due to entrenched incumbents. Supplemental content players could be interesting add-ons but hard to build platform scale.", companies: [
+    { name: "Newsela", rev: 100, growth: 20, funding: 213, pe: false, type: "sw", desc: "Leveled nonfiction content platform for K-12; used by 90%+ of US districts" },
+    { name: "BrainPOP", rev: 55, growth: 10, funding: 0, pe: true, type: "sw", desc: "Animated educational content for K-8; 4M+ educator accounts (acquired by IXL)" },
+    { name: "CommonLit", rev: 15, growth: 30, funding: 25, pe: false, type: "sw", desc: "Free + premium ELA content platform; 40M+ student accounts" },
+    { name: "Learning Without Tears", rev: 30, growth: 5, funding: 0, pe: false, type: "sw", desc: "Innovative handwriting, keyboarding, and early literacy curriculum \u2014 used in 80%+ of US school districts" },
+    { name: "Conscious Discipline", rev: 12, growth: 10, funding: 0, pe: true, type: "sw", desc: "Brain-based SEL and self-regulation curriculum for PreK-12 \u2014 PE-backed, strong in early childhood market" },
+    { name: "Alive Studios", rev: 6, growth: 10, funding: 0, pe: false, type: "sw", desc: "Supplemental reading and math programs for early education \u2014 interactive zoo-themed AR content and mobile learning tools" },
+    { name: "Abeka", rev: 44, growth: 5, funding: 0, pe: false, type: "sw", desc: "Christian education curriculum for homeschool and private schools \u2014 PreK-12 textbooks, video lessons, and digital platform" },
+    { name: "Wilson Language Training", rev: 32, growth: 5, funding: 0, pe: true, type: "sw", desc: "Structured Literacy and science of reading programs \u2014 Fundations, Wilson Reading System; PE-backed, used in 10K+ schools" },
+    { name: "Waterford.org", rev: 28, growth: 5, funding: 0, pe: false, type: "sw", desc: "Evidence-based early learning programs for PreK-2 \u2014 reading, math, and science; nonprofit, used in 3,500+ schools" },
+    { name: "Just Right Reader", rev: 14, growth: 15, funding: 0, pe: false, type: "sw", desc: "Personalized decodable phonics readers for ages 1-12 \u2014 science of reading aligned, used in schools and homes" },
+    { name: "Zoo-phonics", rev: 8, growth: 5, funding: 0, pe: false, type: "sw", desc: "Multi-modal phonics and language arts program for PreK-2 \u2014 teaching reading, spelling, and writing through animal characters" },
+    { name: "TechTerra Education", rev: 6, growth: 10, funding: 0, pe: false, type: "sw", desc: "STEM and STEAM programs for PreK-12 \u2014 hands-on kits, curriculum, and professional development for educators" }
+  ,
+    { name: "Footsteps2Brilliance", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Innovative educational solutions for children birth to age 8 — bilingual literacy apps and digital content for families and schools" },
+    { name: "Reach Out and Read", rev: 12, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit providing foundation for early literacy by incorporating books into pediatric care — 6.4M children annually across 33K+ sites" },
+    { name: "Johnnie Max", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Award-winning educational program enhancing oral language development and literacy for children in early childhood settings" },
+    { name: "Readorium (Mtelegence)", rev: 4, growth: 0, funding: 0, pe: false, type: "sw", desc: "Next-generation online Literacy Recovery Platform for grades 2-12 — adaptive reading comprehension with AI-powered personalization" }
+  ,
+    { name: "Frog Street Press", rev: 21, growth: 0, funding: 0, pe: false, type: "sw", desc: "Preschool and pre-kindergarten education solutions — comprehensive bilingual curriculum, professional development, and family engagement resources" },
+    { name: "Lakeshore Learning Materials", rev: 70, growth: 0, funding: 0, pe: false, type: "svc", desc: "Educational products company — classroom materials, furniture, STEM kits, and teaching resources for PreK-12 and early childhood programs" }
+  ,
+    { name: "Macmillan Learning", rev: 278, growth: 0, funding: 0, pe: false, type: "sw", desc: "Family-owned educational content and digital resources company — textbooks, courseware, and adaptive learning for higher ed and K-12" }
+  ]},
+  { id: 4, name: "K-12 Assessment & Testing", parent: "K-12", tam: 8000, tamUnit: "M", cagr: 10, competitors: "Concentrated at top (NWEA, Renaissance, Curriculum Associates) but fragmented in formative", topPlayers: "NWEA, Renaissance, Curriculum Associates (iReady), Illuminate, Edulastic", fundedLeader: true, growthScore: 3, fragScore: 3, competitorScore: 2, tamScore: 4, marginScore: 4, durabilityScore: 5, thesis: "Summative / interim assessment is concentrated. Formative assessment and classroom-level tools remain fragmented. Very high switching costs once assessment data is embedded in district workflows.", risks: "Anti-testing sentiment; AI-generated assessments could commoditize; large players expanding formative offerings.", peAngle: "Formative assessment niche could work \u2014 acquire a classroom quiz/exit ticket tool and build toward standards-aligned data integration with the big 3.", companies: [
+    { name: "Edulastic (Snapwiz)", rev: 10, growth: 35, funding: 8, pe: false, type: "sw", desc: "Technology-enhanced formative assessment aligned to state standards" },
+    { name: "Illuminate Education", rev: 30, growth: 15, funding: 0, pe: true, type: "sw", desc: "Assessment, MTSS, and analytics platform for K-12 districts (acquired by HMH)" },
+    { name: "Otus", rev: 6, growth: 40, funding: 5, pe: false, type: "sw", desc: "Student performance platform combining assessment, gradebook, and analytics for K-12" },
+    { name: "ESGI", rev: 4, growth: 10, funding: 0, pe: false, type: "sw", desc: "Student performance analytics for PreK-2 \u2014 real-time progress monitoring, data reporting, and personalized assessment tools" },
+    { name: "Curriculum Associates", rev: 252, growth: 140, funding: 0, pe: false, type: "sw", desc: "i-Ready adaptive diagnostic and instructional platform for K-12 \u2014 reading and math; 140% growth; used by 8M+ students" },
+    { name: "Renaissance Learning", rev: 34, growth: 5, funding: 40, pe: true, type: "sw", desc: "Assessment and reading/math analytics for PreK-12 \u2014 Star assessments, Accelerated Reader; PE-backed (Francisco Partners)" }
+  ,
+    { name: "Data Quality Campaign", rev: 2, growth: 0, funding: 0, pe: false, type: "svc", desc: "National nonprofit advocacy organization ensuring education data works for students — policy, data use best practices, and state-level support" }
+  ]},
+  { id: 5, name: "K-12 Tutoring & Intervention", parent: "K-12", tam: 6800, tamUnit: "M", cagr: 14, competitors: "Extremely fragmented \u2014 85+ companies, mix of in-person and virtual", topPlayers: "Paper, FEV Tutor, Varsity Tutors (Nerdy), Tutor.com (Princeton Review), Sylvan", fundedLeader: false, growthScore: 4, fragScore: 5, competitorScore: 5, tamScore: 4, marginScore: 3, durabilityScore: 3, thesis: "High-dosage tutoring adoption grew from 37% to 47% of midsize schools (2022\u20132025). ESSER created massive demand; post-ESSER, states are finding new funding. 85+ companies competing \u2014 extreme fragmentation. B2B (district-contracted) is stickier than B2C.", risks: "ESSER cliff (funding expired Sept 2024); AI tutoring (Khanmigo, ChatGPT) threatening human-tutoring economics; high labor intensity compresses margins.", peAngle: "Acquire a B2B district-contracted tutoring provider, add AI-assisted tools to improve tutor productivity and margins, then roll up regional players.", companies: [
+    { name: "Paper Education", rev: 40, growth: 20, funding: 271, pe: false, type: "svc", desc: "24/7 online tutoring for K-12 districts; 4M+ students across 500+ districts" },
+    { name: "FEV Tutor", rev: 15, growth: 30, funding: 5, pe: false, type: "svc", desc: "Live online tutoring staffed by certified teachers; district-contracted model" },
+    { name: "Littera Education", rev: 8, growth: 50, funding: 5, pe: false, type: "sw", desc: "Tutoring management platform \u2014 helps districts orchestrate internal + external tutors" },
+    { name: "Saga Education", rev: 12, growth: 35, funding: 15, pe: false, type: "svc", desc: "In-school high-dosage math tutoring \u2014 proven outcomes model, expanding nationally" },
+    { name: "Tutor Me Education", rev: 6, growth: 55, funding: 2, pe: false, type: "svc", desc: "B2B tutoring services for districts \u2014 in-person and virtual; certified tutors" },
+    { name: "Pearl", rev: 4, growth: 60, funding: 3, pe: false, type: "svc", desc: "Tutoring-as-a-service for K-12 districts \u2014 embedded in school day model" }
+  ,
+    { name: "Private Prep NYC", rev: 12, growth: 61, funding: 0, pe: false, type: "svc", desc: "College admissions and personalized test prep company — one-on-one SAT/ACT tutoring and subject tutoring in NYC" },
+    { name: "miniPreneur", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "After-school entrepreneurship program for budding entrepreneurs — STEM, finance, and business fundamentals for K-12 students" }
+  ]},
+  { id: 16, name: "Education Staffing & Workforce Platforms", parent: "K-12", tam: 5000, tamUnit: "M", cagr: 15, competitors: "Fragmented \u2014 substitute management, teacher recruitment, staffing agencies", topPlayers: "Swing Education, Frontline (Roper), ESS (Alcuin), Kelly Education, Proximity Learning", fundedLeader: false, growthScore: 4, fragScore: 5, competitorScore: 4, tamScore: 3, marginScore: 3, durabilityScore: 3, thesis: "Teacher shortage crisis \u2014 55% of schools report difficulty filling vacancies. Substitute teacher management, virtual teaching staffing, and para-professional placement are all deeply fragmented. Most districts still use phone trees or basic tools for sub management.", risks: "Staffing businesses have structurally lower margins; labor supply constraints; districts may bring staffing in-house.", peAngle: "Acquire a sub management platform with embedded marketplace, layer on virtual teaching staffing (Proximity Learning model) and teacher recruitment.", companies: [
+    { name: "Swing Education", rev: 30, growth: 35, funding: 50, pe: false, type: "svc", desc: "Marketplace for substitute teachers \u2014 serves 2,500+ schools" },
+    { name: "Proximity Learning", rev: 15, growth: 40, funding: 5, pe: false, type: "svc", desc: "Virtual teacher staffing \u2014 provides certified remote teachers to fill vacancies" },
+    { name: "Scoot Education", rev: 10, growth: 30, funding: 3, pe: false, type: "svc", desc: "Education staffing marketplace for substitutes and paraprofessionals" },
+    { name: "Elevation Careers", rev: 5, growth: 50, funding: 2, pe: false, type: "svc", desc: "Teacher recruitment platform \u2014 connecting underserved districts with diverse educators" },
+    { name: "ChildCare Careers", rev: 48, growth: 10, funding: 0, pe: true, type: "svc", desc: "Specialized childcare staffing firm \u2014 1,000+ employees, PE-backed, largest dedicated ECE staffing provider" }
+  ,
+    { name: "Torsh", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Cloud-based coaching and professional learning platform for educators — AI-driven observation tools, video feedback, and personalized coaching across 40+ states" }
+  ]},
+
+  // Early Childhood
+  { id: 6, name: "Childcare Management Software", parent: "Early Childhood", tam: 2500, tamUnit: "M", cagr: 22, competitors: "Fragmented but consolidating \u2014 Brightwheel, Procare, HiMama emerging", topPlayers: "Brightwheel, Procare, HiMama (Lillio), Kangarootime, Playground", fundedLeader: false, growthScore: 5, fragScore: 4, competitorScore: 3, tamScore: 2, marginScore: 5, durabilityScore: 5, thesis: "22% CAGR \u2014 fastest-growing education sub-segment. 68% of centers now on cloud, up from <30% five years ago. Embedded payments (tuition collection) create fintech-like revenue streams with 80%+ gross margins. Brightwheel is the clear leader but only ~20% market share. Tens of thousands of centers still on paper/spreadsheets.", risks: "Brightwheel well-funded ($113M) and growing fast; market may be winner-take-most due to network effects with parents.", peAngle: "Acquire a #2-4 player (Procare, Kangarootime), differentiate via state subsidy management and CCMS integrations that Brightwheel lacks. Embedded payments = strong unit economics.", companies: [
+    { name: "Brightwheel", rev: 120, growth: 50, funding: 113, pe: false, type: "sw", desc: "Category leader \u2014 billing, attendance, parent comms for 1 in 5 US childcare programs" },
+    { name: "Procare Solutions", rev: 90, growth: 15, funding: 0, pe: false, type: "sw", desc: "30+ year incumbent; deep subsidy/compliance features for 35K+ centers" },
+    { name: "Kangarootime", rev: 10, growth: 40, funding: 5, pe: false, type: "sw", desc: "Childcare mgmt platform with billing, attendance, developmental tracking" },
+    { name: "Playground", rev: 8, growth: 60, funding: 15, pe: false, type: "sw", desc: "Modern childcare billing and management platform; strong in home-based providers" },
+    { name: "HiMama (Lillio)", rev: 25, growth: 30, funding: 30, pe: false, type: "sw", desc: "Childcare documentation, parent engagement, staff management \u2014 strong in Canada" },
+    { name: "MyKidReports", rev: 3, growth: 50, funding: 2, pe: false, type: "sw", desc: "Affordable childcare management software for smaller/independent centers" },
+    { name: "Kindertales", rev: 4, growth: 45, funding: 1, pe: false, type: "sw", desc: "Cloud childcare management \u2014 daily reports, billing, parent communication" },
+    { name: "Teaching Strategies", rev: 31, growth: 10, funding: 0, pe: true, type: "sw", desc: "Leading ECE assessment and curriculum platform (GOLD, Creative Curriculum) \u2014 PE-backed, used by 250K+ educators" },
+    { name: "WatchMeGrow", rev: 6, growth: 82, funding: 0, pe: false, type: "sw", desc: "Streaming video platform for childcare centers \u2014 parents watch live classroom feeds; 82% revenue growth" },
+    { name: "Illumine Technology", rev: 8, growth: 35, funding: 3, pe: false, type: "sw", desc: "AI-powered childcare management system \u2014 attendance, billing, parent comms, staff scheduling" },
+    { name: "PLAYTAG", rev: 5, growth: 30, funding: 31, pe: false, type: "sw", desc: "AI-driven behavioral analytics for early childhood \u2014 $31M raised, tracks developmental milestones via wearables" },
+    { name: "ChildPilot", rev: 4, growth: 20, funding: 0, pe: false, type: "sw", desc: "Childcare management software \u2014 billing, attendance, parent engagement, staff management for centers" },
+    { name: "Learning Beyond Paper", rev: 5, growth: 15, funding: 0, pe: false, type: "sw", desc: "Cloud-based early childhood curriculum solution \u2014 lesson planning, assessment, and developmental tracking" },
+    { name: "UpBup", rev: 4, growth: 15, funding: 0, pe: false, type: "sw", desc: "Cloud-based childcare platform \u2014 parent enrollment, forms management, CACFP compliance, and multi-site operations" },
+    { name: "MarcoPolo Learning", rev: 6, growth: 10, funding: 25, pe: false, type: "sw", desc: "Award-winning ECE ed-tech platform \u2014 educator tools and child-facing app for classroom and home learning; $25M raised" },
+    { name: "Jackrabbit Technologies", rev: 17, growth: 80, funding: 0, pe: false, type: "sw", desc: "Youth activity and childcare management software \u2014 class scheduling, billing, parent portal; 80% revenue growth" },
+    { name: "Hatch Early Learning", rev: 17, growth: 10, funding: 0, pe: false, type: "sw", desc: "Digital learning tools for PreK-2 \u2014 interactive touchscreen tablets and curriculum for early childhood centers" },
+    { name: "BridgeCare", rev: 7, growth: 20, funding: 11, pe: false, type: "sw", desc: "Child care solutions platform \u2014 PreK program administration, subsidy management, and family navigation; $11M raised" },
+    { name: "OWNA", rev: 8, growth: 15, funding: 0, pe: false, type: "sw", desc: "Australian childcare management software \u2014 attendance, billing, parent comms for early childhood and OSHC providers" },
+    { name: "Inspire Care 360", rev: 4, growth: 15, funding: 0, pe: false, type: "sw", desc: "ECE business management platform \u2014 operational efficiency tools and comprehensive childcare solutions" },
+    { name: "CareConnect", rev: 4, growth: 10, funding: 0, pe: false, type: "sw", desc: "Child care management platform \u2014 provider tools, family engagement, and state agency integration (MCT Technology)" },
+    { name: "Daily Connect", rev: 4, growth: 10, funding: 0, pe: false, type: "sw", desc: "Childcare management software for daycare and preschool \u2014 parent communication, daily reports, attendance tracking" },
+    { name: "PB&J TV", rev: 4, growth: 88, funding: 0, pe: false, type: "sw", desc: "Camera streaming software for childcare centers \u2014 live classroom feeds for parents; 88% revenue growth" },
+    { name: "Perfect Day Live", rev: 3, growth: 10, funding: 0, pe: false, type: "sw", desc: "Childcare management and real-time parent connection platform \u2014 room-to-room livestreaming and daily updates" }
+  ,
+    { name: "ChildPlus Software (Procare)", rev: 25, growth: 0, funding: 0, pe: false, type: "sw", desc: "Leading Head Start management software — enrollment, attendance, health, education tracking for Head Start and Early Head Start programs" },
+    { name: "Finnegan the Dragon", rev: 5, growth: 0, funding: 5, pe: false, type: "sw", desc: "Early learning products for families and educators — interactive educational content and tools for early childhood development" },
+    { name: "Starting Point NEO", rev: 6, growth: 0, funding: 0, pe: false, type: "svc", desc: "Leading provider of child care, early education, and out-of-school time resources in Northeast Ohio — referral and quality support services" },
+    { name: "Apiari", rev: 4, growth: 0, funding: 1, pe: false, type: "sw", desc: "Curated childcare match platform connecting parents with trusted childcare providers — personalized matching and booking" }
+  ,
+    { name: "Famly", rev: 9, growth: 0, funding: 0, pe: false, type: "sw", desc: "Early childhood platform for nurseries and childcare facilities — parent communication, billing, attendance, and staff management" },
+    { name: "InteliKid Systems", rev: 4, growth: 0, funding: 0, pe: false, type: "sw", desc: "Premium child care center software — lead management, enrollment, billing, parent engagement, and staff scheduling" },
+    { name: "Peanut Butter & Jelly TV", rev: 4, growth: 88, funding: 0, pe: false, type: "sw", desc: "Camera software and streaming platform for partner schools — live and recorded video for parent engagement in early childhood settings" },
+    { name: "Zid Zid Kids", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Online enrichment platform for early childhood learning — interactive educational content for children aged 2-6" },
+    { name: "The Nest Schools", rev: 37, growth: 13, funding: 0, pe: false, type: "svc", desc: "Leading child care, daycare, and preschool operator — multi-location early childhood education programs across the US" },
+    { name: "1Place International", rev: 3, growth: 0, funding: 0, pe: false, type: "sw", desc: "Compliance management software for multi-site childcare and education organizations — audits, checklists, and regulatory tracking" }
+  ]},
+  { id: 7, name: "Early Childhood Workforce / Credentialing", parent: "Early Childhood", tam: 800, tamUnit: "M", cagr: 18, competitors: "Very fragmented \u2014 mostly state-level or regional vendors", topPlayers: "Registry (various state systems), Quorum, TeachStone (CLASS), ChildCareCRM", fundedLeader: false, growthScore: 5, fragScore: 5, competitorScore: 5, tamScore: 1, marginScore: 4, durabilityScore: 5, thesis: "Childcare workforce crisis + state licensing requirements = mandatory spend. Teacher registries, professional development tracking, and quality rating systems (QRIS) are handled by dozens of small vendors on a state-by-state basis. Deep regulatory moat.", risks: "Small TAM limits scale; heavily dependent on state government contracts; slow sales cycles.", peAngle: "Niche roll-up: acquire state registry/credentialing vendors and build a multi-state platform. Cross-sell PD content and workforce management tools.", companies: [
+    { name: "TeachStone", rev: 15, growth: 20, funding: 0, pe: false, type: "sw", desc: "CLASS observation system \u2014 gold standard for measuring teacher-child interactions" },
+    { name: "ChildCareCRM", rev: 6, growth: 35, funding: 3, pe: false, type: "sw", desc: "CRM and enrollment management for childcare centers" },
+    { name: "Wonderschool", rev: 15, growth: 40, funding: 47, pe: false, type: "sw", desc: "Platform for home-based childcare providers + state partnerships for supply expansion" },
+    { name: "Quorum", rev: 4, growth: 30, funding: 2, pe: false, type: "sw", desc: "ECE workforce registry and professional development tracking for state agencies" },
+    { name: "ChildCare Education Institute", rev: 10, growth: 10, funding: 0, pe: false, type: "svc", desc: "Leading online professional development provider for early childhood educators \u2014 CDA credential training, state-approved courses" },
+    { name: "ProSolutions Training", rev: 6, growth: 10, funding: 0, pe: false, type: "svc", desc: "Early childhood education training and professional development \u2014 online courses for childcare licensing requirements" },
+    { name: "Arux Software", rev: 5, growth: 15, funding: 0, pe: false, type: "sw", desc: "After-school and childcare program management software \u2014 registration, billing, attendance, parent portal" },
+    { name: "Career Training Group", rev: 4, growth: 10, funding: 0, pe: false, type: "svc", desc: "Louisiana-based workforce development org \u2014 early childhood educator credentialing, CDA training, and professional development programs" },
+    { name: "ChildCareEd", rev: 6, growth: 10, funding: 0, pe: false, type: "svc", desc: "Online CDA credential training and professional development for early childhood educators \u2014 state-approved continuing education courses" },
+    { name: "HighScope", rev: 13, growth: 5, funding: 0, pe: false, type: "svc", desc: "ECE curriculum, training, and assessment org \u2014 HighScope approach used in Head Start and state PreK programs nationwide" },
+    { name: "Paxis Institute", rev: 12, growth: 10, funding: 0, pe: false, type: "svc", desc: "Science-based behavioral training tools for schools \u2014 PAX Good Behavior Game used in 30+ states for classroom management" },
+    { name: "Chancy and Bruce", rev: 8, growth: 10, funding: 0, pe: false, type: "svc", desc: "Early learning consulting and curriculum solutions \u2014 research-backed assessments and curriculum design for ECE programs" },
+    { name: "Collaborative Classroom", rev: 13, growth: 5, funding: 0, pe: false, type: "svc", desc: "Nonprofit providing PreK-6 curriculum and professional learning \u2014 SIPPS literacy, Caring School Community SEL programs" },
+    { name: "Council for Professional Recognition", rev: 36, growth: 5, funding: 0, pe: false, type: "svc", desc: "Administers the national CDA credential for early childhood educators \u2014 gold standard ECE credentialing, 500K+ credentials issued" },
+    { name: "Tools of the Mind", rev: 3, growth: 10, funding: 0, pe: false, type: "svc", desc: "Research-based PreK curriculum and teacher training \u2014 Vygotskian approach to self-regulation and executive function development" },
+    { name: "Early Childhood Specialties", rev: 4, growth: 10, funding: 0, pe: false, type: "svc", desc: "Professional development for early childhood educators \u2014 keynotes, workshops, and coaching for ECE programs" },
+    { name: "ECE STEP", rev: 1, growth: 10, funding: 0, pe: false, type: "svc", desc: "Nonprofit substitute teacher staffing for early childcare environments \u2014 recruits, trains, manages, and places subs" }
+  ,
+    { name: "Acelero Learning", rev: 31, growth: 0, funding: 4, pe: false, type: "svc", desc: "Pioneer in early childhood education and family engagement — comprehensive Head Start/Early Head Start program operator and curriculum provider" },
+    { name: "Shine Early Learning", rev: 15, growth: 0, funding: 0, pe: false, type: "svc", desc: "Data-driven early childhood education services — coaching, consulting, and curriculum implementation for Head Start and child care programs" },
+    { name: "Start Early", rev: 34, growth: 0, funding: 0, pe: false, type: "svc", desc: "National early childhood organization providing inclusive access to quality early learning — programs, policy advocacy, and professional development" },
+    { name: "Zero To Three", rev: 33, growth: 0, funding: 47, pe: false, type: "svc", desc: "Nonprofit advancing early childhood development through research, advocacy, and professional training — ages 0-3 resources and policy" },
+    { name: "Institute for Child Success", rev: 2, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit focused on early childhood education measurement, evaluation, and best practice research" },
+    { name: "Foundations For Families", rev: 6, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm for community systems — data-driven analysis, grant writing, and strategic planning for early childhood organizations" },
+    { name: "Acorn Evaluation", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Professional development partner for Head Start and Community Action Agency programs — evaluation, coaching, and compliance support" },
+    { name: "Aim4Impact", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm for early childhood educators and leaders — strategic consulting, program improvement, and data analytics" },
+    { name: "Walnut Leadership", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm for leadership, early care and education systems, and Head Start management — organizational development and training" },
+    { name: "ATomas Consulting", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm for nonprofits and community organizations in early childhood education — strategic planning and program development" },
+    { name: "Dicabi Solutions", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm empowering early childhood institutions and Head Start programs — operational improvement and compliance consulting" },
+    { name: "Gerety Education Team", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit providing practice-based coaching and professional development for early childhood educators and Head Start staff" },
+    { name: "Early Childhood TLC", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Children's music, teaching, and CLASS observations for early childhood programs — professional development and quality improvement" },
+    { name: "Sawyer Consulting Solutions", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Data management consulting for Head Start and Early Head Start programs — ChildPlus data, reporting, and compliance support" }
+  ,
+    { name: "The Child Care Success Co.", rev: 5, growth: 87, funding: 0, pe: false, type: "svc", desc: "Business coaching and consulting for child care and preschool owners — enrollment growth, staff retention, and operational excellence" },
+    { name: "DW Bridges", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Business consulting for early childcare providers, K-12 schools, and education organizations — strategy, operations, and growth" },
+    { name: "Conscious Classroom Certification", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Training program for early childhood educators — 4 R's framework (Retention, Recruitment, Readiness, Resilience) certification and coaching" },
+    { name: "Funnydaffer", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Comprehensive preschool and early childhood curriculum — structured lesson plans, activities, and resources for child care educators" }
+  ,
+    { name: "Center for Optimal Brain Integration", rev: 1, growth: 0, funding: 0, pe: false, type: "svc", desc: "Trauma-responsive training, coaching, and consulting for educators and caregivers — neuroscience-based professional development for early childhood and K-12" }
+  ,
+    { name: "Christian Bellissimo", rev: 6, growth: 0, funding: 0, pe: false, type: "svc", desc: "Play therapist specializing in early childhood interventions — workshops, consulting, and therapeutic programs for young children and educators" },
+    { name: "Imagination Yoga", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Children's yoga and mindfulness education program — empowering children through yoga, kindness, and social-emotional learning curriculum" },
+    { name: "Time to Sign", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "American Sign Language (ASL) training programs for early childhood settings — enhancing communication and language development in young children" },
+    { name: "Speaking Out Collective", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit empowering children, educators, and communities through advocacy, training, and programs — early childhood focused" },
+    { name: "RONSPEAK", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "High-energy keynote speaker and trainer for early childhood education — workshops, in-service training, and conference presentations" },
+    { name: "Holly Elissa Bruno", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Best-selling author and speaker on emotionally intelligent leadership in early childhood education — preventing legal risks, team building" },
+    { name: "SchoolHouse Connection", rev: 2, growth: 0, funding: 0, pe: false, type: "svc", desc: "National nonprofit dedicated to overcoming homelessness through early care and education — policy advocacy and program support" },
+    { name: "Nathan Evans Jr Group", rev: 6, growth: 0, funding: 0, pe: false, type: "svc", desc: "Speaker and executive mindset coach specializing in mental health awareness and emotional intelligence training for educators" },
+    { name: "Culture Cre8ion", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consultancy transforming organizational culture through personalized training, workshops, and coaching — serves early childhood and education orgs" },
+    { name: "Association for Early Learning Leaders", rev: 1, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nonprofit promoting leadership in the child care and early learning sector — professional development, advocacy, and resources for directors" },
+    { name: "NECPA Commission", rev: 1, growth: 0, funding: 0, pe: false, type: "svc", desc: "National Early Childhood Program Accreditation — nonprofit accreditation body for early childhood programs promoting quality standards" }
+  ]},
+  { id: 8, name: "State CCMS (Child Care Mgmt Systems)", parent: "Early Childhood", tam: 1200, tamUnit: "M", cagr: 15, competitors: "Only 3-4 vendors serve state contracts \u2014 extreme concentration at top", topPlayers: "KinderSystems, Deloitte, Conduent, MAXIMUS", fundedLeader: true, growthScore: 4, fragScore: 2, competitorScore: 2, tamScore: 1, marginScore: 4, durabilityScore: 5, thesis: "State child care subsidy management systems \u2014 mission-critical infrastructure. Very sticky (5-10 year contracts) but hard to break into. Only 3-4 vendors credibly compete for state RFPs.", risks: "Long sales cycles (12-24 months); political risk; incumbent advantages enormous.", peAngle: "Less attractive for LMM PE \u2014 dominated by large gov-tech firms. Better as a context play to understand adjacencies.", companies: [
+    { name: "KinderSystems", rev: 25, growth: 10, funding: 0, pe: false, type: "sw", desc: "CCMS for state agencies managing subsidy programs and provider networks" }
+  ]},
+
+  // Higher Ed
+  { id: 9, name: "Higher Ed CRM & Enrollment Management", parent: "Higher Ed", tam: 5500, tamUnit: "M", cagr: 14, competitors: "Fragmented below the top 3 \u2014 Slate, Salesforce, EAB dominate admissions CRM", topPlayers: "Technolutions (Slate), Salesforce Education Cloud, EAB, Ellucian, Element451", fundedLeader: true, growthScore: 4, fragScore: 3, competitorScore: 2, tamScore: 3, marginScore: 4, durabilityScore: 4, thesis: "Enrollment cliff (demographics) is forcing institutions to invest heavily in CRM and enrollment marketing. Slate dominates selective institutions; below that it's fragmented. Retention and student success CRM is a growing adjacent market.", risks: "Salesforce expanding aggressively into education; Slate has strong brand loyalty; enrollment declines could pressure budgets.", peAngle: "Student retention / success platforms are more fragmented than admissions CRM \u2014 better LMM PE entry point.", companies: [
+    { name: "Element451", rev: 12, growth: 50, funding: 25, pe: false, type: "sw", desc: "AI-powered enrollment and student engagement CRM for higher ed" },
+    { name: "Mongoose (Cadence)", rev: 10, growth: 30, funding: 10, pe: false, type: "sw", desc: "Student engagement platform \u2014 texting, chatbots, video for enrollment teams" },
+    { name: "Civitas Learning", rev: 15, growth: 20, funding: 38, pe: false, type: "sw", desc: "Student success analytics and predictive modeling for higher ed institutions" },
+    { name: "Concept3D", rev: 8, growth: 35, funding: 5, pe: false, type: "sw", desc: "Interactive campus maps, virtual tours, and event management for higher ed" }
+  ]},
+  { id: 10, name: "Academic Integrity & Proctoring", parent: "Higher Ed", tam: 3100, tamUnit: "M", cagr: 11.3, competitors: "Turnitin dominant in plagiarism; proctoring fragmented (Examity, Proctorio, ProctorU)", topPlayers: "Turnitin, Examity, Proctorio, ProctorU (Meazure), Honorlock", fundedLeader: true, growthScore: 4, fragScore: 3, competitorScore: 2, tamScore: 2, marginScore: 4, durabilityScore: 4, thesis: "AI-generated content has reignited demand for integrity tools. Turnitin dominates plagiarism detection but proctoring is fragmented across 6-8 players. AI writing detection is a new high-growth adjacent market.", risks: "Proctoring faces student pushback (privacy concerns); AI detection arms race could erode accuracy; Turnitin could consolidate adjacent tools.", peAngle: "Proctoring roll-up: acquire a mid-market proctoring vendor, add AI writing detection, build toward a unified integrity suite that competes with Turnitin's bundle.", companies: [
+    { name: "Honorlock", rev: 25, growth: 35, funding: 20, pe: false, type: "sw", desc: "Online proctoring with browser-based approach \u2014 no software downloads" },
+    { name: "Proctorio", rev: 20, growth: 15, funding: 12, pe: false, type: "sw", desc: "Automated remote proctoring integrated into LMS platforms" },
+    { name: "Copyleaks", rev: 10, growth: 50, funding: 8, pe: false, type: "sw", desc: "AI content detection and plagiarism checking \u2014 fast-growing in AI-writing era" },
+    { name: "GradescoreAI", rev: 3, growth: 70, funding: 2, pe: false, type: "sw", desc: "AI writing detection and academic integrity tools for institutions" }
+  ]},
+  { id: 11, name: "Higher Ed Student Success & Retention", parent: "Higher Ed", tam: 3000, tamUnit: "M", cagr: 16, competitors: "Very fragmented \u2014 advising, early alerts, mental health, financial aid all separate", topPlayers: "EAB (Navigate), Civitas, Starfish (EAB), Signal Vine, Mainstay", fundedLeader: false, growthScore: 5, fragScore: 5, competitorScore: 4, tamScore: 2, marginScore: 4, durabilityScore: 4, thesis: "Enrollment cliff forcing institutions to retain students they have. Student success is split across early alert systems, advising platforms, chatbots, mental health tools, and financial aid optimization \u2014 each a separate purchase. No single platform dominates the full student lifecycle.", risks: "Budget pressures at tuition-dependent institutions; EAB has deep relationships; proving ROI on retention is difficult.", peAngle: "Acquire an advising or early-alert platform, then bolt on chatbot, financial wellness, and career services. The student-lifecycle platform thesis is compelling and no one owns it yet.", companies: [
+    { name: "Mainstay", rev: 12, growth: 40, funding: 47, pe: false, type: "sw", desc: "AI chatbot for student engagement \u2014 admissions through alumni; 750+ institutions" },
+    { name: "Signal Vine", rev: 8, growth: 25, funding: 5, pe: false, type: "sw", desc: "AI-powered text messaging for student engagement and nudging" },
+    { name: "InsideTrack", rev: 20, growth: 25, funding: 10, pe: false, type: "svc", desc: "Student coaching and advising services \u2014 outcomes-based model for 300+ institutions" },
+    { name: "Edly", rev: 5, growth: 45, funding: 8, pe: false, type: "sw", desc: "Income share agreement and student financing platform for workforce programs" }
+  ,
+    { name: "National Society of Leadership and Success", rev: 29, growth: 0, funding: 0, pe: false, type: "svc", desc: "Nation's largest leadership honor society — educational programs, scholarships, and leadership development for college students at 700+ chapters" }
+  ,
+    { name: "Fordham Foundry", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Fordham University's hub for innovation and entrepreneurship — business plan programs, accelerator, and startup mentorship for students" }
+  ]},
+
+  // Workforce
+  { id: 12, name: "Skills Assessment & Credentialing", parent: "Workforce", tam: 6000, tamUnit: "M", cagr: 19, competitors: "Fragmented \u2014 micro-credentialing, digital badges, skills verification all nascent", topPlayers: "Credly (Pearson), Credential Engine, Degreed, SkyHive, Lightcast", fundedLeader: false, growthScore: 5, fragScore: 5, competitorScore: 4, tamScore: 4, marginScore: 4, durabilityScore: 3, thesis: "Skills-based hiring is replacing degree requirements \u2014 45% of Fortune 500 have dropped degree requirements. 22M+ digital credentials issued in 2024. Market is nascent and extremely fragmented across skills taxonomies, micro-credentials, verification, and career pathing.", risks: "Market definition still evolving; unclear if skills data networks will be winner-take-all; large HR tech players (Workday, LinkedIn) could absorb the category.", peAngle: "Acquire a skills taxonomy or credentialing infrastructure company, build the 'plumbing' layer that connects education providers to employers.", companies: [
+    { name: "Degreed", rev: 45, growth: 20, funding: 182, pe: false, type: "sw", desc: "Skills development and credentialing platform for enterprise workforce \u2014 9M+ users" },
+    { name: "SkyHive", rev: 8, growth: 60, funding: 28, pe: false, type: "sw", desc: "AI-powered workforce intelligence \u2014 real-time skills mapping and labor market analytics" },
+    { name: "Credential Engine", rev: 5, growth: 30, funding: 20, pe: false, type: "sw", desc: "Registry of 1M+ credentials \u2014 the Dewey Decimal System for credentials (Nonprofit)" },
+    { name: "Parchment (Instructure)", rev: 30, growth: 15, funding: 0, pe: true, type: "sw", desc: "Digital credential exchange network \u2014 transcripts and diplomas for 13K+ institutions (Thoma Bravo)" },
+    { name: "Accredible", rev: 6, growth: 45, funding: 5, pe: false, type: "sw", desc: "Digital credentials and badges platform \u2014 certificates, badges, blockchain verification" },
+    { name: "Territorium", rev: 4, growth: 55, funding: 8, pe: false, type: "sw", desc: "Learner record store and skills wallet \u2014 connecting education to employment outcomes" }
+  ,
+    { name: "Fullstack Academy", rev: 23, growth: 0, funding: 0, pe: false, type: "svc", desc: "Top-ranked live online tech bootcamp — software engineering, cybersecurity, data analytics, and AI/ML programs" },
+    { name: "Flatiron School", rev: 22, growth: 0, funding: 16, pe: true, type: "svc", desc: "Technology bootcamp for software engineering, cybersecurity, and data science — career changers and upskilling (PE-backed)" },
+    { name: "App Academy", rev: 16, growth: 0, funding: 0, pe: false, type: "svc", desc: "Software engineering bootcamp — immersive and online programs with deferred tuition model" },
+    { name: "Byte Academy", rev: 5, growth: 0, funding: 3, pe: false, type: "svc", desc: "Global programming and data science training — Python, fintech, and applied data science bootcamp programs" },
+    { name: "Insight Data Science", rev: 13, growth: 0, funding: 0, pe: false, type: "svc", desc: "Post-doctoral training fellowship programs for data scientists and engineers from top universities — acquired by Workday" },
+    { name: "Institute for Career Development", rev: 7, growth: 0, funding: 0, pe: false, type: "svc", desc: "NYC-based organization providing career development services for individuals with disabilities — job training and placement" }
+  ,
+    { name: "College Board", rev: 447, growth: 0, funding: 0, pe: false, type: "sw", desc: "Mission-driven nonprofit connecting students to college success — SAT, AP courses, college readiness tools, and financial aid programs" },
+    { name: "Year Up", rev: 381, growth: 0, funding: 0, pe: false, type: "svc", desc: "Comprehensive workforce training program for young adults — professional skills, technical training, and corporate internship placement" },
+    { name: "Per Scholas", rev: 155, growth: 0, funding: 0, pe: false, type: "svc", desc: "Tuition-free IT workforce training — cybersecurity, cloud, data engineering, and software engineering programs for underrepresented communities" },
+    { name: "Kool Nerd Club", rev: 3, growth: 0, funding: 0, pe: false, type: "svc", desc: "Tech-enabled career education company — high-demand career training in technology and digital skills for underserved communities" },
+    { name: "Tech Up for Women", rev: 4, growth: 0, funding: 0, pe: false, type: "svc", desc: "Engagement platform for women's advancement in technology — conferences, training, and networking for women entering tech careers" }
+  ]},
+  { id: 13, name: "Corporate LMS / Learning Experience", parent: "Workforce", tam: 18000, tamUnit: "M", cagr: 17.7, competitors: "Fragmented mid-market; enterprise tier has funded players (Cornerstone, Docebo, Absorb)", topPlayers: "Cornerstone, Docebo, Absorb, TalentLMS, 360Learning, Seismic", fundedLeader: true, growthScore: 5, fragScore: 3, competitorScore: 2, tamScore: 5, marginScore: 4, durabilityScore: 4, thesis: "Massive $18B TAM with 17.7% CAGR. Enterprise tier is competitive but mid-market and vertical-specific LMS (healthcare, manufacturing, financial services) remains fragmented. Compliance training alone is a $15B+ market.", risks: "Feature commoditization; AI could disrupt content creation; big HR suites (Workday, SAP SuccessFactors) bundling learning modules.", peAngle: "Acquire a vertical-specific LMS (healthcare compliance, safety training, financial services) where domain expertise creates switching costs. Vertical > horizontal at LMM scale.", companies: [
+    { name: "Absorb LMS", rev: 80, growth: 25, funding: 0, pe: true, type: "sw", desc: "Cloud LMS for mid-market and enterprise; strong in compliance training (Silversmith)" },
+    { name: "360Learning", rev: 50, growth: 30, funding: 200, pe: false, type: "sw", desc: "Collaborative learning platform \u2014 peer-authored content model" },
+    { name: "LearnUpon", rev: 40, growth: 30, funding: 100, pe: false, type: "sw", desc: "Enterprise LMS focused on customer and partner training" },
+    { name: "Trainual", rev: 15, growth: 35, funding: 30, pe: false, type: "sw", desc: "SMB onboarding and training platform \u2014 SOPs and playbooks" },
+    { name: "Northpass", rev: 8, growth: 40, funding: 10, pe: false, type: "sw", desc: "Customer education and training platform \u2014 embeddable LMS for SaaS companies" },
+    { name: "Continu", rev: 6, growth: 35, funding: 8, pe: false, type: "sw", desc: "Modern learning platform for mid-market companies \u2014 integrations-first approach" }
+  ,
+    { name: "Intuition Publishing", rev: 21, growth: 0, funding: 0, pe: false, type: "sw", desc: "Global knowledge solutions company — end-to-end learning strategies for financial services, compliance, and professional development" },
+    { name: "Kaleidoscope Learning", rev: 7, growth: 0, funding: 0, pe: false, type: "svc", desc: "Learning consultancy creating custom learning experiences — practical training design for corporate and education clients" },
+    { name: "CentSai", rev: 6, growth: 0, funding: 0, pe: false, type: "sw", desc: "E-learning company offering financial literacy education and wellness content — personal finance courses and employer financial wellness programs" },
+    { name: "Speakeasy", rev: 9, growth: 0, funding: 3, pe: true, type: "svc", desc: "Business communication training and consulting — executive presentation coaching, storytelling, and leadership communication (PE-backed)" }
+  ,
+    { name: "Talaera", rev: 6, growth: 0, funding: 0, pe: true, type: "svc", desc: "Business English and cultural training for international teams — PE-backed, serving 100+ countries with live coaching and self-paced courses" },
+    { name: "Cool Communicator", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Communication training, public speaking coaching, and presentation skills development for professionals and organizations" },
+    { name: "Comscient Group", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Business-technology management education and strategic research — training programs and consulting for tech leadership" },
+    { name: "Cinema Sound", rev: 5, growth: 0, funding: 0, pe: false, type: "sw", desc: "Comprehensive audio-for-film education platform — 85+ hours of video lectures, tutorials, and professional audio production training" },
+    { name: "EdTech Advisory Group", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Consulting firm specializing in the development and management of educational technology companies — strategy, M&A, and market analysis" }
+  ]},
+  { id: 14, name: "Employer-Sponsored Education Benefits", parent: "Workforce", tam: 4400, tamUnit: "M", cagr: 25, competitors: "Guild dominant but only ~5% penetrated; InStride, Houghton emerging", topPlayers: "Guild Education, InStride, Houghton (BrightPlan), EdAssist (Bright Horizons)", fundedLeader: true, growthScore: 5, fragScore: 3, competitorScore: 2, tamScore: 3, marginScore: 3, durabilityScore: 4, thesis: "25% CAGR \u2014 employer tuition benefits expanding rapidly as talent retention tool. Only ~5% of eligible employees use benefits today = massive greenfield. Guild is well-funded ($650M) and dominant with Fortune 500 but mid-market employers largely unserved.", risks: "Guild has first-mover advantage and deep employer relationships; economic downturn could cut benefits budgets; unit economics still unproven at scale for smaller players.", peAngle: "Mid-market opportunity: Guild focuses on Fortune 500 \u2014 a platform serving 500-5,000 employee companies could be a strong niche. Tuition management + student loan repayment is a natural bundle.", companies: [
+    { name: "Guild Education", rev: 200, growth: 30, funding: 650, pe: false, type: "sw", desc: "Category creator \u2014 education benefits marketplace for Walmart, Disney, etc. (Unicorn)" },
+    { name: "InStride", rev: 25, growth: 40, funding: 110, pe: false, type: "sw", desc: "Strategic enterprise education connecting employers to universities" },
+    { name: "EdAssist (Bright Horizons)", rev: 40, growth: 15, funding: 0, pe: false, type: "svc", desc: "Tuition assistance administration and student loan repayment (public parent BFAM)" },
+    { name: "Upwards", rev: 5, growth: 50, funding: 8, pe: false, type: "sw", desc: "Employer-sponsored childcare benefits marketplace \u2014 connects families to childcare providers" }
+  ,
+    { name: "Vemo Education", rev: 4, growth: 824, funding: 10, pe: false, type: "sw", desc: "Education finance company — income share agreements, tuition financing, and enrollment management tools for colleges and employers" }
+  ]},
+  { id: 15, name: "Frontline Worker Training", parent: "Workforce", tam: 8000, tamUnit: "M", cagr: 20, competitors: "Highly fragmented \u2014 mobile-first training for deskless workers is nascent", topPlayers: "Axonify, Beekeeper, Opus Training, Wisetail, PlayerLync", fundedLeader: false, growthScore: 5, fragScore: 5, competitorScore: 5, tamScore: 4, marginScore: 4, durabilityScore: 3, thesis: "80% of the global workforce is deskless yet <1% of enterprise software spending targets them. Mobile-first, microlearning platforms for retail, hospitality, manufacturing, and healthcare frontline workers are exploding. Market is extremely fragmented with no dominant player.", risks: "Low ARPU per user; high churn in frontline workforce; hard to prove ROI; horizontal platforms may struggle vs. vertical-specific solutions.", peAngle: "Acquire a vertical-specific frontline training platform (e.g., restaurant training, manufacturing safety), add compliance tracking and communications, roll up adjacent verticals.", companies: [
+    { name: "Axonify", rev: 40, growth: 25, funding: 62, pe: false, type: "sw", desc: "Microlearning platform for frontline workers \u2014 AI-powered adaptive learning" },
+    { name: "Opus Training", rev: 6, growth: 55, funding: 4, pe: false, type: "sw", desc: "Mobile training platform for restaurant and hospitality frontline workers" },
+    { name: "Wisetail", rev: 8, growth: 30, funding: 5, pe: false, type: "sw", desc: "LMS for distributed/deskless workforces \u2014 retail, restaurants, fitness" },
+    { name: "Schoox", rev: 15, growth: 35, funding: 10, pe: false, type: "sw", desc: "Learning management for frontline-heavy industries \u2014 franchises, retail, manufacturing" },
+    { name: "PlayerLync", rev: 5, growth: 40, funding: 3, pe: false, type: "sw", desc: "Mobile content delivery and training for frontline workers \u2014 QSR and hospitality" },
+    { name: "Inkling", rev: 12, growth: 25, funding: 55, pe: false, type: "sw", desc: "Operational learning platform for frontline teams \u2014 content authoring + mobile delivery" },
+    { name: "Bites", rev: 3, growth: 65, funding: 6, pe: false, type: "sw", desc: "Short-form video training for frontline workers \u2014 TikTok-style microlearning" }
+  ,
+    { name: "Immerse Learning", rev: 5, growth: 0, funding: 2, pe: false, type: "sw", desc: "Immersive VR training solutions — deploy, manage, and track training in virtual reality for enterprise and education" },
+    { name: "NUMA", rev: 10, growth: 0, funding: 5, pe: false, type: "svc", desc: "Vocational guidance and training organization — workforce development programs, management training, and career coaching" },
+    { name: "Pitchboy", rev: 4, growth: 0, funding: 1, pe: false, type: "sw", desc: "First VR sales training tool — intelligent conversation simulations for sales team practice and coaching" }
+  ,
+    { name: "SWAYworkplace", rev: 5, growth: 0, funding: 0, pe: false, type: "svc", desc: "Behavior change training programs — empowering teams to build meaningful relationships and improve workplace culture through structured workshops" },
+    { name: "theEMPLOYEEapp", rev: 4, growth: 0, funding: 0, pe: false, type: "sw", desc: "Mobile-first platform for frontline employee communication and engagement — internal comms, training delivery, and deskless workforce tools" }
+  ]}
+];
+
+// Helper constants
+const parentColors = {
+  "K-12": "#818cf8",
+  "Early Childhood": "#fbbf24",
+  "Higher Ed": "#38bdf8",
+  "Workforce": "#34d399",
+};
+
+// =============================================================================
+// UTILITY FUNCTIONS
+// =============================================================================
+
+function fmt(n) {
+  if (n === null || n === undefined) return "\u2014";
+  if (n >= 1000) return `$${(n / 1000).toFixed(1)}B`;
+  return `$${n}M`;
+}
+
+function pct(n) {
+  if (n === null || n === undefined) return "\u2014";
+  const sign = n >= 0 ? "+" : "";
+  return `${sign}${n}%`;
+}
+
+function scoreLabel(s) {
+  if (s >= 4.5) return { text: "Exceptional", color: "#22c55e" };
+  if (s >= 3.5) return { text: "Strong", color: "#84cc16" };
+  if (s >= 2.5) return { text: "Moderate", color: "#eab308" };
+  return { text: "Weak", color: "#ef4444" };
+}
+
+function compositeScore(s) {
+  return (s.growthScore * 0.30 + s.fragScore * 0.25 + s.competitorScore * 0.20 + s.tamScore * 0.10 + s.marginScore * 0.10 + s.durabilityScore * 0.05).toFixed(2);
+}
+
+function prairieFit(c) {
+  if (c.pe) return { label: "Competitor", color: "#6b7280", bg: "#37415122", tip: "PE-backed \u2014 competitor/add-on only" };
+  const isSw = c.type === "sw";
+  const minRev = isSw ? 3 : 8;
+  const maxRev = isSw ? 50 : 100;
+  const growingIn = c.rev < minRev && c.growth >= 25;
+  const inRange = c.rev >= minRev && c.rev <= maxRev;
+  const aboveRange = c.rev > maxRev;
+  if (inRange || growingIn) return { label: "Platform Candidate", color: "#22c55e", bg: "#22c55e22", tip: isSw ? `$${c.rev}M ARR \u2014 Prairie software range ($5-50M)` : `$${c.rev}M rev \u2014 Prairie services range ($15-100M)` };
+  if (aboveRange) return { label: "Too Large", color: "#f59e0b", bg: "#f59e0b22", tip: "Above Prairie's typical platform range" };
+  return { label: "Early / Watch", color: "#818cf8", bg: "#818cf822", tip: "Below range but worth monitoring" };
+}
+
+// Build a flat lookup of all companies with their segment info
+function getAllCompaniesFlat() {
+  return subsegments.flatMap(s =>
+    (s.companies || []).map(c => ({ ...c, segment: s.name, parent: s.parent }))
+  );
+}
+
+// =============================================================================
+// PIPELINE / TRACKER (localStorage-backed)
+// =============================================================================
+
+const PIPELINE_KEY = "prairie_education_pipeline";
+
+function loadPipeline() {
+  try {
+    const raw = localStorage.getItem(PIPELINE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch { return {}; }
+}
+
+function savePipeline(pipeline) {
+  localStorage.setItem(PIPELINE_KEY, JSON.stringify(pipeline));
+  updatePipelineBadge();
+}
+
+function getPipelineEntry(companyName) {
+  const pipeline = loadPipeline();
+  return pipeline[companyName] || null;
+}
+
+function isStarred(companyName) {
+  return !!getPipelineEntry(companyName);
+}
+
+function toggleStar(companyName) {
+  const pipeline = loadPipeline();
+  if (pipeline[companyName]) {
+    delete pipeline[companyName];
+  } else {
+    // Find company data
+    const allCos = getAllCompaniesFlat();
+    const co = allCos.find(c => c.name === companyName);
+    pipeline[companyName] = {
+      addedDate: new Date().toISOString().slice(0, 10),
+      status: "New",
+      priority: "Medium",
+      notes: "",
+      // snapshot company data so pipeline works even if data changes
+      rev: co ? co.rev : null,
+      growth: co ? co.growth : null,
+      funding: co ? co.funding : null,
+      pe: co ? co.pe : false,
+      type: co ? co.type : "sw",
+      segment: co ? co.segment : "",
+      parent: co ? co.parent : "",
+      desc: co ? co.desc : ""
+    };
+  }
+  savePipeline(pipeline);
+  renderView();
+}
+
+function updatePipelineField(companyName, field, value) {
+  const pipeline = loadPipeline();
+  if (pipeline[companyName]) {
+    pipeline[companyName][field] = value;
+    savePipeline(pipeline);
+  }
+}
+
+function updatePipelineBadge() {
+  const pipeline = loadPipeline();
+  const count = Object.keys(pipeline).length;
+  const badge = document.getElementById("pipelineBadge");
+  if (badge) {
+    if (count > 0) {
+      badge.textContent = count;
+      badge.style.display = "inline-flex";
+    } else {
+      badge.style.display = "none";
+    }
+  }
+}
+
+const STATUS_OPTIONS = ["New", "Researching", "Ready to Reach Out", "Outreach Sent", "Meeting Scheduled", "In Diligence", "Passed"];
+const STATUS_COLORS = {
+  "New": { bg: "#374151", text: "#d1d5db" },
+  "Researching": { bg: "#1e3a5f", text: "#93c5fd" },
+  "Ready to Reach Out": { bg: "#422006", text: "#fbbf24" },
+  "Outreach Sent": { bg: "#1a2e05", text: "#86efac" },
+  "Meeting Scheduled": { bg: "#0f172a", text: "#38bdf8" },
+  "In Diligence": { bg: "#3b0764", text: "#c084fc" },
+  "Passed": { bg: "#1c1917", text: "#78716c" }
+};
+
+// =============================================================================
+// STATE & RENDERING
+// =============================================================================
+
+let state = {
+  view: "segments",
+  search: "",
+  parentFilter: "All",
+  minGrowth: 0,
+  minFrag: 0,
+  minCompetitor: 0,
+  sortKey: "composite",
+  sortDir: "desc",
+  expandedRow: null,
+  companySearch: "",
+  fitFilter: "All",
+  pipelineStatusFilter: "All",
+  pipelinePriorityFilter: "All"
+};
+
+function getFilteredSegments() {
+  let list = subsegments.map(s => ({ ...s, composite: parseFloat(compositeScore(s)) }));
+
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    list = list.filter(s =>
+      s.name.toLowerCase().includes(q) ||
+      s.parent.toLowerCase().includes(q) ||
+      s.thesis.toLowerCase().includes(q)
+    );
+  }
+  if (state.parentFilter !== "All") {
+    list = list.filter(s => s.parent === state.parentFilter);
+  }
+  if (state.minGrowth > 0) list = list.filter(s => s.growthScore >= state.minGrowth);
+  if (state.minFrag > 0) list = list.filter(s => s.fragScore >= state.minFrag);
+  if (state.minCompetitor > 0) list = list.filter(s => s.competitorScore >= state.minCompetitor);
+
+  list.sort((a, b) => {
+    let av, bv;
+    if (state.sortKey === "composite") { av = a.composite; bv = b.composite; }
+    else if (state.sortKey === "cagr") { av = a.cagr; bv = b.cagr; }
+    else { av = a[state.sortKey] ?? 0; bv = b[state.sortKey] ?? 0; }
+    return state.sortDir === "asc" ? av - bv : bv - av;
+  });
+
+  return list;
+}
+
+function createScoreBar(score, max = 5) {
+  const p = (score / max) * 100;
+  let color;
+  if (score >= 4) color = "#22c55e";
+  else if (score >= 3) color = "#84cc16";
+  else if (score >= 2) color = "#eab308";
+  else color = "#ef4444";
+
+  return `
+    <div class="score-bar">
+      <div class="score-bar-fill">
+        <div class="score-bar-inner" style="width: ${p}%; background-color: ${color};"></div>
+      </div>
+      <span class="text-xs font-mono w-4 text-right" style="color: ${color};">${score}</span>
+    </div>
+  `;
+}
+
+function starButton(companyName, size = "1.1rem") {
+  const starred = isStarred(companyName);
+  return `<button class="star-btn ${starred ? 'starred' : ''}" onclick="event.stopPropagation(); toggleStar('${companyName.replace(/'/g, "\\'")}')" title="${starred ? 'Remove from pipeline' : 'Add to pipeline'}" style="font-size:${size};">${starred ? '\u2605' : '\u2606'}</button>`;
+}
+
+function renderSegmentsView() {
+  const filtered = getFilteredSegments();
+
+  let html = `
+    <div class="space-y-2">
+      <div class="grid grid-cols-12 gap-2 px-4 py-2 text-xs uppercase tracking-wide text-gray-500 font-medium">
+        <div class="col-span-3">Sub-Segment</div>
+        <div class="col-span-1 text-right cursor-pointer" onclick="toggleSort('tam')">TAM</div>
+        <div class="col-span-1 text-right cursor-pointer" onclick="toggleSort('cagr')">CAGR</div>
+        <div class="col-span-1 text-center">Growth</div>
+        <div class="col-span-1 text-center">Frag</div>
+        <div class="col-span-1 text-center">No Leader</div>
+        <div class="col-span-1 text-center">Margins</div>
+        <div class="col-span-1 text-center">Sticky</div>
+        <div class="col-span-1 text-right cursor-pointer" onclick="toggleSort('composite')">Score</div>
+      </div>
+  `;
+
+  filtered.forEach(s => {
+    const score = s.composite;
+    const sl = scoreLabel(score);
+    const isExpanded = state.expandedRow === s.id;
+
+    html += `
+      <div>
+        <div class="segment-row ${isExpanded ? 'expanded' : ''}" onclick="toggleExpanded(${s.id})">
+          <div class="col-span-3 flex items-center gap-2">
+            <span class="transition-transform" style="display: inline-block; transform: ${isExpanded ? 'rotate(90deg)' : 'rotate(0)'};">\u25B6</span>
+            <div>
+              <div class="text-sm font-medium text-white">${s.name}</div>
+              <div class="text-xs mt-0.5">
+                <span class="px-1.5 py-0.5 rounded-full text-xs" style="background-color: ${parentColors[s.parent]}33; color: ${parentColors[s.parent]};">${s.parent}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-1 text-right text-sm font-mono text-gray-300">${fmt(s.tam)}</div>
+          <div class="col-span-1 text-right text-sm font-mono text-emerald-400">${s.cagr}%</div>
+          <div class="col-span-1 flex justify-center">${createScoreBar(s.growthScore)}</div>
+          <div class="col-span-1 flex justify-center">${createScoreBar(s.fragScore)}</div>
+          <div class="col-span-1 flex justify-center">${createScoreBar(s.competitorScore)}</div>
+          <div class="col-span-1 flex justify-center">${createScoreBar(s.marginScore)}</div>
+          <div class="col-span-1 flex justify-center">${createScoreBar(s.durabilityScore)}</div>
+          <div class="col-span-1 text-right">
+            <span class="text-sm font-bold" style="color: ${sl.color};">${score}</span>
+            <div class="text-xs" style="color: ${sl.color};">${sl.text}</div>
+          </div>
+        </div>
+
+        ${isExpanded ? `
+          <div class="bg-gray-850 border border-gray-700 border-t-0 rounded-b-xl px-6 py-5 space-y-5" style="background-color: #111827;">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <h4 class="text-xs uppercase tracking-wide text-indigo-400 font-semibold mb-2">Investment Thesis</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">${s.thesis}</p>
+              </div>
+              <div>
+                <h4 class="text-xs uppercase tracking-wide text-amber-400 font-semibold mb-2">Key Risks</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">${s.risks}</p>
+              </div>
+              <div>
+                <h4 class="text-xs uppercase tracking-wide text-emerald-400 font-semibold mb-2">LMM PE Angle</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">${s.peAngle}</p>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="text-xs uppercase tracking-wide text-gray-400 font-semibold mb-3">Competitive Landscape: ${s.topPlayers}</h4>
+              ${s.companies && s.companies.length > 0 ? `
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm">
+                    <thead>
+                      <tr class="text-xs text-gray-500 uppercase tracking-wide border-b border-gray-700">
+                        <th class="text-center py-2 px-2 font-medium w-10"></th>
+                        <th class="text-left py-2 px-3 font-medium">Company</th>
+                        <th class="text-left py-2 px-3 font-medium">Prairie Fit</th>
+                        <th class="text-right py-2 px-3 font-medium">Revenue</th>
+                        <th class="text-right py-2 px-3 font-medium">Growth</th>
+                        <th class="text-left py-2 px-3 font-medium">Ownership</th>
+                        <th class="text-center py-2 px-3 font-medium">Type</th>
+                        <th class="text-left py-2 px-3 font-medium">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${[...s.companies].sort((a,b) => {
+                        const fa = prairieFit(a), fb = prairieFit(b);
+                        const order = { "Platform Candidate": 0, "Early / Watch": 1, "Too Large": 2, "Competitor": 3 };
+                        return (order[fa.label] ?? 9) - (order[fb.label] ?? 9) || b.growth - a.growth;
+                      }).map(c => {
+                        const fit = prairieFit(c);
+                        return `
+                          <tr class="border-b border-gray-800/50 hover:bg-gray-800/30">
+                            <td class="py-2 px-2 text-center">${starButton(c.name)}</td>
+                            <td class="py-2 px-3 font-medium text-white whitespace-nowrap">${c.name}</td>
+                            <td class="py-2 px-3" title="${fit.tip}">
+                              <span class="px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap" style="background-color: ${fit.bg}; color: ${fit.color};">${fit.label}</span>
+                            </td>
+                            <td class="py-2 px-3 text-right font-mono text-gray-300">${fmt(c.rev)}</td>
+                            <td class="py-2 px-3 text-right font-mono" style="color: ${c.growth >= 30 ? '#10b981' : c.growth >= 15 ? '#d1d5db' : '#6b7280'};">${pct(c.growth)}</td>
+                            <td class="py-2 px-3 text-left text-xs whitespace-nowrap">
+                              ${c.pe ? '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #ef444422; color: #f87171;">PE</span>' : c.funding > 0 ? '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #a78bfa22; color: #a78bfa;">VC</span>' : '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #374151; color: #9ca3af;">Private</span>'}
+                              ${c.funding > 0 ? '<span class="ml-1 text-gray-400 font-mono">$' + c.funding + 'M</span>' : ''}
+                            </td>
+                            <td class="py-2 px-3 text-center text-xs text-gray-500">${c.type === "sw" ? "Software" : "Services"}</td>
+                            <td class="py-2 px-3 text-gray-400 text-xs">${c.desc}</td>
+                          </tr>
+                        `;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  });
+
+  if (filtered.length === 0) {
+    html += '<div class="text-center py-12 text-gray-500">No sub-segments match your filters.</div>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function renderComparisonView() {
+  const filtered = getFilteredSegments();
+
+  let html = `<div class="space-y-6">`;
+
+  html += `
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <h3 class="text-sm font-semibold text-gray-300 mb-4">Composite Attractiveness Ranking</h3>
+        <div class="simple-bar-chart">
+  `;
+
+  [...filtered].sort((a,b) => b.composite - a.composite).forEach(s => {
+    const score = s.composite;
+    const sl = scoreLabel(score);
+    const width = (score / 5) * 100;
+    html += `
+      <div class="simple-bar-item">
+        <div class="simple-bar-label text-xs text-gray-400">${s.name}</div>
+        <div class="simple-bar-bar">
+          <div class="simple-bar-fill" style="width: ${width}%; background-color: ${sl.color};"></div>
+        </div>
+        <span class="text-xs font-mono w-12 text-right" style="color: ${sl.color};">${score}/5</span>
+      </div>
+    `;
+  });
+
+  html += `
+        </div>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <h3 class="text-sm font-semibold text-gray-300 mb-4">CAGR by Sub-Segment (%)</h3>
+        <div class="simple-bar-chart">
+  `;
+
+  [...filtered].sort((a,b) => b.cagr - a.cagr).forEach(s => {
+    const width = Math.min((s.cagr / 30) * 100, 100);
+    html += `
+      <div class="simple-bar-item">
+        <div class="simple-bar-label text-xs text-gray-400">${s.name}</div>
+        <div class="simple-bar-bar">
+          <div class="simple-bar-fill" style="width: ${width}%; background-color: ${parentColors[s.parent]};"></div>
+        </div>
+        <span class="text-xs font-mono w-12 text-right text-emerald-400">${s.cagr}%</span>
+      </div>
+    `;
+  });
+
+  html += `
+        </div>
+      </div>
+    </div>
+  `;
+
+  html += `
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+      <h3 class="text-sm font-semibold text-gray-300 mb-4">Top 5 Sub-Segments \u2014 Dimension Breakdown</h3>
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+  `;
+
+  [...filtered].sort((a,b) => b.composite - a.composite).slice(0, 5).forEach(s => {
+    html += `
+      <div class="text-center">
+        <div class="text-xs font-medium text-white mb-2 truncate" title="${s.name}">${s.name}</div>
+        <div class="grid grid-cols-3 gap-2 text-xs mb-2">
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.growthScore}</span>
+            <div class="text-gray-500 text-xs">Growth</div>
+          </div>
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.fragScore}</span>
+            <div class="text-gray-500 text-xs">Frag</div>
+          </div>
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.competitorScore}</span>
+            <div class="text-gray-500 text-xs">Leader</div>
+          </div>
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.tamScore}</span>
+            <div class="text-gray-500 text-xs">TAM</div>
+          </div>
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.marginScore}</span>
+            <div class="text-gray-500 text-xs">Margins</div>
+          </div>
+          <div class="text-center">
+            <span style="color: ${parentColors[s.parent]}; font-weight: bold;">${s.durabilityScore}</span>
+            <div class="text-gray-500 text-xs">Sticky</div>
+          </div>
+        </div>
+        <div class="text-lg font-bold" style="color: ${scoreLabel(s.composite).color};">${s.composite}</div>
+      </div>
+    `;
+  });
+
+  html += `
+      </div>
+    </div>
+  </div>
+  `;
+
+  return html;
+}
+
+function renderCompaniesView() {
+  const filtered = getFilteredSegments();
+  const allCompanies = filtered.flatMap(s =>
+    (s.companies || []).map(c => ({ ...c, segment: s.name, parent: s.parent }))
+  );
+
+  let displayCompanies = [...allCompanies];
+
+  if (state.companySearch) {
+    const q = state.companySearch.toLowerCase();
+    displayCompanies = displayCompanies.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.desc.toLowerCase().includes(q) ||
+      c.segment.toLowerCase().includes(q)
+    );
+  }
+
+  if (state.fitFilter !== "All") {
+    displayCompanies = displayCompanies.filter(c => prairieFit(c).label === state.fitFilter);
+  }
+
+  displayCompanies.sort((a, b) => {
+    const order = { "Platform Candidate": 0, "Early / Watch": 1, "Too Large": 2, "Competitor": 3 };
+    const fa = prairieFit(a), fb = prairieFit(b);
+    return (order[fa.label] ?? 9) - (order[fb.label] ?? 9) || b.growth - a.growth;
+  });
+
+  const platformCount = displayCompanies.filter(c => prairieFit(c).label === "Platform Candidate").length;
+
+  let html = `
+    <div class="space-y-4">
+      <div class="bg-indigo-950/40 border border-indigo-800/50 rounded-xl p-4">
+        <div class="flex flex-wrap items-center gap-4 text-xs">
+          <span class="font-semibold text-indigo-300 uppercase tracking-wide">Prairie Fit Legend:</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium" style="background-color: #22c55e22; color: #22c55e;">Platform Candidate</span>
+          <span class="text-gray-500">Non-PE, in revenue range or growing into it</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium" style="background-color: #818cf822; color: #818cf8;">Early / Watch</span>
+          <span class="text-gray-500">Too small but worth monitoring</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium" style="background-color: #f59e0b22; color: #f59e0b;">Too Large</span>
+          <span class="text-gray-500">Above typical platform range</span>
+          <span class="px-2 py-0.5 rounded text-xs font-medium" style="background-color: #37415122; color: #6b7280;">Competitor</span>
+          <span class="text-gray-500">PE-backed</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-48">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">&#128269;</span>
+          <input type="text" id="companySearch" placeholder="Search companies..." class="w-full bg-gray-900 border border-gray-700 rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500" value="${state.companySearch}">
+        </div>
+        <select id="fitFilter" class="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500">
+          <option value="All" ${state.fitFilter === 'All' ? 'selected' : ''}>All Classifications</option>
+          <option value="Platform Candidate" ${state.fitFilter === 'Platform Candidate' ? 'selected' : ''}>Platform Candidates Only</option>
+          <option value="Early / Watch" ${state.fitFilter === 'Early / Watch' ? 'selected' : ''}>Early / Watch</option>
+          <option value="Competitor" ${state.fitFilter === 'Competitor' ? 'selected' : ''}>Competitors (PE-backed)</option>
+        </select>
+        <div class="text-sm text-gray-400">
+          <span class="text-white font-medium">${platformCount}</span> platform candidates of <span class="text-white font-medium">${displayCompanies.length}</span> shown
+        </div>
+      </div>
+
+      <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-gray-800 text-gray-400 text-xs uppercase tracking-wide">
+                <th class="text-center px-2 py-3 font-medium w-10"></th>
+                <th class="text-left px-4 py-3 font-medium">Company</th>
+                <th class="text-left px-4 py-3 font-medium">Prairie Fit</th>
+                <th class="text-left px-4 py-3 font-medium">Sub-Segment</th>
+                <th class="text-left px-4 py-3 font-medium">Vertical</th>
+                <th class="text-right px-4 py-3 font-medium">Revenue</th>
+                <th class="text-right px-4 py-3 font-medium">Growth</th>
+                <th class="text-left px-4 py-3 font-medium">Ownership</th>
+                <th class="text-center px-4 py-3 font-medium">Type</th>
+                <th class="text-left px-4 py-3 font-medium">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+  `;
+
+  displayCompanies.forEach((c, i) => {
+    const fit = prairieFit(c);
+    html += `
+      <tr class="border-b border-gray-800/50 hover:bg-gray-800/30 ${fit.label === "Platform Candidate" ? "bg-emerald-950/10" : ""}">
+        <td class="px-2 py-3 text-center">${starButton(c.name)}</td>
+        <td class="px-4 py-3 font-medium text-white whitespace-nowrap">${c.name}</td>
+        <td class="px-4 py-3" title="${fit.tip}">
+          <span class="px-1.5 py-0.5 rounded text-xs font-medium whitespace-nowrap" style="background-color: ${fit.bg}; color: ${fit.color};">${fit.label}</span>
+        </td>
+        <td class="px-4 py-3 text-gray-400 text-xs whitespace-nowrap">${c.segment}</td>
+        <td class="px-4 py-3">
+          <span class="px-1.5 py-0.5 rounded-full text-xs" style="background-color: ${parentColors[c.parent]}33; color: ${parentColors[c.parent]};">${c.parent}</span>
+        </td>
+        <td class="px-4 py-3 text-right font-mono text-gray-300">${fmt(c.rev)}</td>
+        <td class="px-4 py-3 text-right font-mono" style="color: ${c.growth >= 30 ? '#10b981' : c.growth >= 15 ? '#d1d5db' : '#6b7280'};">${pct(c.growth)}</td>
+        <td class="px-4 py-3 text-left text-xs whitespace-nowrap">
+          ${c.pe ? '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #ef444422; color: #f87171;">PE-Backed</span>' : c.funding > 0 ? '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #a78bfa22; color: #a78bfa;">VC-Backed</span>' : '<span class="px-1.5 py-0.5 rounded font-medium" style="background-color: #374151; color: #9ca3af;">Private</span>'}
+          ${c.funding > 0 ? '<span class="ml-1 text-gray-400 font-mono text-xs">$' + c.funding + 'M raised</span>' : ''}
+        </td>
+        <td class="px-4 py-3 text-center text-xs text-gray-500">${c.type === "sw" ? "Software" : "Services"}</td>
+        <td class="px-4 py-3 text-gray-400 text-xs max-w-sm" title="${c.desc}">${c.desc}</td>
+      </tr>
+    `;
+  });
+
+  html += `
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+
+  return html;
+}
+
+function renderPipelineView() {
+  const pipeline = loadPipeline();
+  const entries = Object.entries(pipeline);
+
+  // Apply filters
+  let filtered = entries;
+  if (state.pipelineStatusFilter !== "All") {
+    filtered = filtered.filter(([, e]) => e.status === state.pipelineStatusFilter);
+  }
+  if (state.pipelinePriorityFilter !== "All") {
+    filtered = filtered.filter(([, e]) => e.priority === state.pipelinePriorityFilter);
+  }
+
+  // Sort: priority (High > Medium > Low), then status order
+  const prioOrder = { "High": 0, "Medium": 1, "Low": 2 };
+  const statusOrder = {};
+  STATUS_OPTIONS.forEach((s, i) => statusOrder[s] = i);
+  filtered.sort((a, b) => {
+    const pa = prioOrder[a[1].priority] ?? 1;
+    const pb = prioOrder[b[1].priority] ?? 1;
+    if (pa !== pb) return pa - pb;
+    return (statusOrder[a[1].status] ?? 0) - (statusOrder[b[1].status] ?? 0);
+  });
+
+  // Status summary counts
+  const statusCounts = {};
+  entries.forEach(([, e]) => {
+    statusCounts[e.status] = (statusCounts[e.status] || 0) + 1;
+  });
+
+  let html = `<div class="space-y-5">`;
+
+  // Summary bar
+  html += `
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-4">
+      <div class="flex flex-wrap items-center gap-3 mb-3">
+        <span class="text-sm font-semibold text-white">${entries.length} companies in pipeline</span>
+        <span class="text-gray-600">|</span>
+        ${STATUS_OPTIONS.map(s => {
+          const count = statusCounts[s] || 0;
+          if (count === 0) return '';
+          const sc = STATUS_COLORS[s];
+          return `<span class="px-2 py-0.5 rounded text-xs font-medium" style="background-color: ${sc.bg}; color: ${sc.text};">${s}: ${count}</span>`;
+        }).join('')}
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <select id="pipelineStatusFilter" class="bg-gray-800 border border-gray-700 rounded px-2 py-1 text-white text-xs">
+          <option value="All">All Statuses</option>
+          ${STATUS_OPTIONS.map(s => `<option value="${s}" ${state.pipelineStatusFilter === s ? 'selected' : ''}>${s}</option>`).join('')}
+        </select>
+        <select id="pipelinePriorityFilter" class="bg-gray-800 border border-gray-700 rounded px-2 py-1 text-white text-xs">
+          <option value="All">All Priorities</option>
+          <option value="High" ${state.pipelinePriorityFilter === 'High' ? 'selected' : ''}>High</option>
+          <option value="Medium" ${state.pipelinePriorityFilter === 'Medium' ? 'selected' : ''}>Medium</option>
+          <option value="Low" ${state.pipelinePriorityFilter === 'Low' ? 'selected' : ''}>Low</option>
+        </select>
+        <button onclick="exportPipelineCSV()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium rounded transition-colors">Export CSV</button>
+        <button onclick="if(confirm('Clear all pipeline entries?')){localStorage.removeItem('${PIPELINE_KEY}');renderView();updatePipelineBadge();}" class="px-3 py-1 bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-medium rounded transition-colors">Clear All</button>
+      </div>
+    </div>
+  `;
+
+  if (filtered.length === 0) {
+    if (entries.length === 0) {
+      html += `
+        <div class="text-center py-16">
+          <div class="text-4xl mb-3">\u2606</div>
+          <div class="text-gray-400 text-lg mb-2">Your pipeline is empty</div>
+          <div class="text-gray-500 text-sm">Star companies from the Market Screener or Company Finder to add them here.</div>
+        </div>
+      `;
+    } else {
+      html += '<div class="text-center py-12 text-gray-500">No companies match your current filters.</div>';
+    }
+  } else {
+    filtered.forEach(([name, entry]) => {
+      const fit = prairieFit(entry);
+      const sc = STATUS_COLORS[entry.status] || STATUS_COLORS["New"];
+      const prioColors = {
+        "High": { text: "#f87171", bg: "#7f1d1d" },
+        "Medium": { text: "#fbbf24", bg: "#78350f" },
+        "Low": { text: "#9ca3af", bg: "#374151" }
+      };
+
+      html += `
+        <div class="pipeline-card">
+          <div class="flex items-start justify-between gap-4 mb-3">
+            <div class="flex items-center gap-3">
+              ${starButton(name, "1.3rem")}
+              <div>
+                <div class="text-base font-semibold text-white">${name}</div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="px-1.5 py-0.5 rounded text-xs font-medium" style="background-color: ${fit.bg}; color: ${fit.color};">${fit.label}</span>
+                  <span class="text-gray-500 text-xs">${entry.segment}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-xs" style="background-color: ${parentColors[entry.parent]}33; color: ${parentColors[entry.parent]};">${entry.parent}</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <div class="text-right text-xs text-gray-500">
+                <div>Rev: <span class="text-gray-300 font-mono">${fmt(entry.rev)}</span></div>
+                <div>Growth: <span class="font-mono" style="color: ${entry.growth >= 30 ? '#10b981' : '#d1d5db'};">${pct(entry.growth)}</span></div>
+                <div>${entry.pe ? '<span style="color: #f87171;">PE-Backed</span>' : entry.funding > 0 ? '<span style="color: #a78bfa;">VC-Backed</span>' : '<span class="text-gray-500">Private</span>'}${entry.funding > 0 ? ' <span class="text-gray-400 font-mono">$' + entry.funding + 'M</span>' : ''}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-gray-400 mb-3">${entry.desc}</div>
+
+          <div class="flex flex-wrap items-center gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-500">Status:</span>
+              <select class="status-select" onchange="updatePipelineField('${name.replace(/'/g, "\\'")}', 'status', this.value)" style="background-color: ${sc.bg}; color: ${sc.text}; border-color: ${sc.text}33;">
+                ${STATUS_OPTIONS.map(s => `<option value="${s}" ${entry.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-500">Priority:</span>
+              ${["High", "Medium", "Low"].map(p => {
+                const pc = prioColors[p];
+                const isActive = entry.priority === p;
+                return `<button class="priority-btn ${isActive ? 'active' : ''}" style="color: ${pc.text}; background-color: ${isActive ? pc.bg : 'transparent'}; border-color: ${isActive ? pc.text : 'transparent'};" onclick="updatePipelineField('${name.replace(/'/g, "\\'")}', 'priority', '${p}'); renderView();">${p}</button>`;
+              }).join('')}
+            </div>
+            <span class="text-xs text-gray-600">Added: ${entry.addedDate || 'N/A'}</span>
+          </div>
+
+          <textarea class="pipeline-notes" placeholder="Add notes (meeting prep, contact info, next steps...)" onblur="updatePipelineField('${name.replace(/'/g, "\\'")}', 'notes', this.value)">${entry.notes || ''}</textarea>
+        </div>
+      `;
+    });
+  }
+
+  html += '</div>';
+  return html;
+}
+
+function exportPipelineCSV() {
+  const pipeline = loadPipeline();
+  const entries = Object.entries(pipeline);
+  if (entries.length === 0) { alert("Pipeline is empty."); return; }
+
+  const headers = ["Company", "Status", "Priority", "Segment", "Vertical", "Ownership", "Revenue ($M)", "Growth (%)", "Capital Raised ($M)", "Type", "Prairie Fit", "Date Added", "Notes"];
+  const rows = entries.map(([name, e]) => {
+    const fit = prairieFit(e);
+    const ownership = e.pe ? "PE-Backed" : e.funding > 0 ? "VC-Backed" : "Private";
+    return [
+      name,
+      e.status,
+      e.priority,
+      e.segment,
+      e.parent,
+      ownership,
+      e.rev,
+      e.growth,
+      e.funding,
+      e.type === "sw" ? "Software" : "Services",
+      fit.label,
+      e.addedDate || "",
+      (e.notes || "").replace(/"/g, '""')
+    ];
+  });
+
+  let csv = headers.join(",") + "\n";
+  rows.forEach(r => {
+    csv += r.map(v => `"${v}"`).join(",") + "\n";
+  });
+
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `prairie_pipeline_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function renderView() {
+  const container = document.getElementById('viewContainer');
+
+  if (state.view === 'segments') {
+    container.innerHTML = renderSegmentsView();
+  } else if (state.view === 'comparison') {
+    container.innerHTML = renderComparisonView();
+  } else if (state.view === 'companies') {
+    container.innerHTML = renderCompaniesView();
+    attachCompanyEventListeners();
+  } else if (state.view === 'pipeline') {
+    container.innerHTML = renderPipelineView();
+    attachPipelineEventListeners();
+  }
+}
+
+function attachCompanyEventListeners() {
+  const search = document.getElementById('companySearch');
+  const filter = document.getElementById('fitFilter');
+  if (search) search.addEventListener('input', e => { state.companySearch = e.target.value; renderView(); });
+  if (filter) filter.addEventListener('change', e => { state.fitFilter = e.target.value; renderView(); });
+}
+
+function attachPipelineEventListeners() {
+  const sf = document.getElementById('pipelineStatusFilter');
+  const pf = document.getElementById('pipelinePriorityFilter');
+  if (sf) sf.addEventListener('change', e => { state.pipelineStatusFilter = e.target.value; renderView(); });
+  if (pf) pf.addEventListener('change', e => { state.pipelinePriorityFilter = e.target.value; renderView(); });
+}
+
+// =============================================================================
+// EVENT HANDLERS
+// =============================================================================
+
+function toggleSort(key) {
+  if (state.sortKey === key) {
+    state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+  } else {
+    state.sortKey = key;
+    state.sortDir = "desc";
+  }
+  renderView();
+}
+
+function toggleExpanded(id) {
+  state.expandedRow = state.expandedRow === id ? null : id;
+  renderView();
+}
+
+// =============================================================================
+// INITIALIZATION
+// =============================================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    if (btn.dataset.view === state.view) {
+      btn.classList.add('bg-indigo-600', 'text-white');
+      btn.classList.remove('text-gray-400', 'hover:text-white');
+    } else {
+      btn.classList.add('text-gray-400', 'hover:text-white');
+    }
+    btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      document.querySelectorAll('.view-btn').forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white');
+        b.classList.add('text-gray-400', 'hover:text-white');
+      });
+      btn.classList.add('bg-indigo-600', 'text-white');
+      btn.classList.remove('text-gray-400', 'hover:text-white');
+      renderView();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    state.search = e.target.value;
+    renderView();
+  });
+
+  document.getElementById('parentFilter').addEventListener('change', e => {
+    state.parentFilter = e.target.value;
+    renderView();
+  });
+
+  document.getElementById('minGrowth').addEventListener('change', e => {
+    state.minGrowth = Number(e.target.value);
+    renderView();
+  });
+
+  document.getElementById('minFrag').addEventListener('change', e => {
+    state.minFrag = Number(e.target.value);
+    renderView();
+  });
+
+  document.getElementById('minCompetitor').addEventListener('change', e => {
+    state.minCompetitor = Number(e.target.value);
+    renderView();
+  });
+
+  updatePipelineBadge();
+  renderView();
+});
+</script>
+
+</body>
+</html>
